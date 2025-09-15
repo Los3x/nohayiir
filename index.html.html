@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Barışalım mı?</title>
+<style>
+  body {
+    background: #ffeef2;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    text-align: center;
+    overflow: hidden;
+  }
+  h1 {
+    font-size: 2.2rem;
+    color: #ff4d6d;
+    margin-bottom: 30px;
+  }
+  .btn {
+    padding: 12px 24px;
+    font-size: 1.2rem;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    margin: 10px;
+    font-weight: bold;
+    transition: 0.2s;
+    position: relative;
+  }
+  #evet {
+    background-color: #ff4d6d;
+    color: white;
+  }
+  #hayir {
+    background-color: white;
+    color: #ff4d6d;
+    border: 2px solid #ff4d6d;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+</style>
+</head>
+<body>
+
+<h1>Özür dilerim Barışak mı?</h1>
+<div>
+  <button id="evet" class="btn">Evet</button>
+  <button id="hayir" class="btn">Hayır</button>
+</div>
+
+<script>
+  const hayirBtn = document.getElementById('hayir');
+  const evetBtn = document.getElementById('evet');
+
+  function moveButton() {
+    const x = Math.random() * (window.innerWidth - hayirBtn.offsetWidth - 20);
+    const y = Math.random() * (window.innerHeight - hayirBtn.offsetHeight - 20);
+    hayirBtn.style.left = `${x}px`;
+    hayirBtn.style.top = `${y}px`;
+  }
+
+  // Masaüstü için
+  hayirBtn.addEventListener('mouseover', moveButton);
+
+  // Mobil için (parmak yaklaşınca)
+  hayirBtn.addEventListener('touchstart', function(e) {
+    e.preventDefault(); // butona basılmasını engeller
+    moveButton();
+  });
+
+  evetBtn.addEventListener('click', () => {
+    document.body.innerHTML = "<h1 style='color:#ff4d6d;text-align:center;'>Barıştık. Noktalı</h1>";
+  });
+</script>
+
+</body>
+</html>
